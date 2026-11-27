@@ -2373,9 +2373,9 @@
         <div class="pz-head">
           <div class="pz-mark" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="pz-intro">
-            <div class="pz-eyebrow">Windows apps · made with Claude AI</div>
+            <div class="pz-eyebrow">Windows &amp; Android apps · made with Claude AI</div>
             <div class="pz-title">Prism Suite <i>by 543</i></div>
-            <p>ชุดโปรแกรม Windows ที่ใช้ Claude AI สร้าง | หน้าตาแก้วใสเหมือนกันทุกตัว เบา ทำงานออฟไลน์ ไม่ต้องสมัครบัญชี</p>
+            <p>ชุดโปรแกรม Windows (และ Android) ที่ใช้ Claude AI สร้าง | หน้าตาแก้วใสเหมือนกันทุกตัว เบา ทำงานออฟไลน์ ไม่ต้องสมัครบัญชี</p>
           </div>
           <a class="pz-cta" href="https://github.com/Pangpond543?tab=repositories&q=prism" target="_blank" rel="noopener">GitHub <span aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
         </div>
@@ -3202,11 +3202,24 @@
     /* Prism Suite cards. repo = GitHub repo with a release (shows the live version + download link);
        no repo = still in development. c = the app's logo colour (from Program_Size/tools/brand/logos.js). */
     const PRISM_APPS = [{
+        name: "Prism Hub",
+        logos: ["hub"],
+        c: "#6B7BA6",
+        repo: "prism-hub",
+        page: "hub",
+        ver: "v1.0.0",
+        tag: "บ้านของทุกแอป Prism — ติดตั้ง อัปเดต ซ่อม ถอน ได้จากที่เดียว",
+        stack: ["Tauri 2", "Rust"],
+        best: "ติดตั้ง/อัปเดตทุกแอปจาก GitHub ในคลิกเดียว · ดูพื้นที่ดิสก์ · ตรวจสุขภาพ · เปิดพร้อม Windows",
+        focus: "ลงตัวเดียว แล้วได้ทั้งชุด"
+      },
+      {
         name: "Prism Size",
         logos: ["size"],
         c: "#5B7BFF",
         repo: "prism-size",
-        ver: "v1.0.0",
+        page: "size",
+        ver: "v1.1.0",
         tag: "แผนที่ดิสก์แบบแก้ว เห็นทันทีว่าอะไรกินพื้นที่เครื่อง",
         stack: ["Electron", "JavaScript", "Rust"],
         best: "ลากไฟล์ย้าย/ลบจากแผนที่ได้จริง · ล้างไฟล์ขยะ · สแกนไวรัส",
@@ -3217,16 +3230,30 @@
         logos: ["cam"],
         c: "#1FB5A6",
         repo: "prism-cam",
-        ver: "v1.0.2",
+        page: "cam",
+        ver: "v1.3.0",
         tag: "สตูดิโอกล้องแก้ว ส่งภาพออกไปเป็นกล้องเสมือน",
         stack: ["Tauri 2", "Rust", "JavaScript"],
         best: "จัดกล้อง จอ รูป ข้อความบนผืนเดียว · AI ลบพื้นหลัง · สั่งด้วยท่ามือ · ระบบ Tracking มือ กับ หน้า",
         focus: "ใช้ได้ทันทีใน Discord, Zoom, OBS ในชื่อกล้อง Prism Cam"
       },
       {
+        name: "Prism Cam (Android)",
+        logos: ["cam"],
+        c: "#1FB5A6",
+        repo: "prism-cam-android",
+        page: "cam",
+        ver: "v2.0.0",
+        tag: "Prism Cam บนมือถือและแท็บเล็ต — สตูดิโอกล้องเต็มรูปแบบ",
+        stack: ["Kotlin", "Compose", "CameraX", "OpenGL", "MediaPipe"],
+        best: "เลเยอร์ · ติดหน้า/ติดมือ · ระบายหน้า · VTuber · ท่ามือสั่งถ่าย",
+        focus: "ลูกเล่นแบบในคอม แต่พกไปได้ทุกที่"
+      },
+      {
         name: "Prism Player · Studio",
         logos: ["player", "studio"],
         c: "#8559FF",
+        page: "media",
         tag: "เล่นวิดีโอ + ตัดต่อ / ทำ GIF ในชุดเดียว",
         stack: ["Rust", "egui", "libmpv", "FFmpeg", "ONNX"],
         best: "เล่นได้แทบทุกไฟล์ · ตัดต่อแล้ว export · AI ลบพื้นหลังวิดีโอ",
@@ -3236,15 +3263,31 @@
         name: "Prism Rec",
         logos: ["rec"],
         c: "#F04A57",
+        repo: "prism-rec",
+        page: "rec",
+        ver: "v1.0.0",
         tag: "อัดหน้าจอด้วยแถบแก้วลอยตัว",
         stack: ["Tauri 2", "Rust", "FFmpeg"],
         best: "อัดผ่าน GPU · วาดบนจอ · ไฮไลต์เมาส์ · พัก/อัดต่อได้",
         focus: "เบากว่า OBS แต่ยังสวย กดแล้วอัดได้เลย"
       },
       {
+        name: "Prism Shot",
+        logos: ["shot"],
+        c: "#1E9FE0",
+        page: "shot",
+        tag: "แคปหน้าจอ อ่านตัวหนังสือ แปล และแปลทับบนรูป — ในเครื่อง",
+        stack: ["Tauri 2", "Rust", "PP-OCRv5", "ONNX", "llama.cpp"],
+        best: "อ่านไทย/อังกฤษ/จีน · ชี้แล้วแปล · ปักภาพบนจอ · แคปยาว · เบลอข้อมูลส่วนตัว",
+        focus: "ออฟไลน์ ฟรี ไม่ส่งภาพขึ้นเน็ต"
+      },
+      {
         name: "Prism VoiceOpen",
         logos: ["voiceopen"],
         c: "#F2922A",
+        repo: "prism-voiceopen",
+        page: "voiceopen",
+        ver: "v1.1.0",
         tag: "พูดคำเดียว เปิดโปรแกรม เว็บ หรือสั่งคอมได้เลย",
         stack: ["Tauri 2", "Rust", "whisper.cpp"],
         best: "กดคีย์แล้วพูด ขอบจอเรืองแสง · เปิดแอป/เว็บ/โฟลเดอร์ · สอนคำด้วยเสียง",
@@ -3255,11 +3298,24 @@
         logos: ["code"],
         c: "#2FBF69",
         repo: "prism-code",
-        ver: "v1.4.0",
+        page: "code",
+        ver: "v1.6.0",
         tag: "เรียน Python โดยดูโค้ดวิ่งทีละบรรทัด",
         stack: ["Tauri 2", "Pyodide", "CodeMirror"],
         best: "ค่าลอยจากตัวแปรไปตัวแปร · ตรวจคำตอบด้วยเทสต์ซ่อน · โจทย์แนวข้อสอบ",
         focus: "ช่วยเพื่อนที่กลัวสอบปฏิบัติ Python ให้เข้าใจจริง"
+      },
+      {
+        name: "Prism LLearn",
+        logos: ["llearn"],
+        c: "#E9A515",
+        repo: "prism-llearn",
+        page: "llearn",
+        ver: "v1.1.0",
+        tag: "เรียนอังกฤษ / จีน จากคลิปและเว็บที่ชอบ พร้อมคำแปลไทยทุกบรรทัด",
+        stack: ["Tauri 2", "Rust", "llama.cpp", "whisper.cpp", "yt-dlp"],
+        best: "AI ทำซับ + แปลในเครื่อง · คลิกคำดูความหมาย · บัตรคำทบทวนแบบ FSRS",
+        focus: "ฟรีทั้งหมด ไม่มีค่าบริการรายเดือน"
       }
     ];
 
@@ -3276,7 +3332,7 @@
     /* ---- Prism Suite cards ---- */
     const pzGrid = $('pz-grid');
     PRISM_APPS.forEach((a, i) => {
-      const card = document.createElement(a.repo ? 'a' : 'div');
+      const card = document.createElement(a.repo || a.page ? 'a' : 'div');
       card.className = 'pz-card';
       card.style.setProperty('--i', i);
       card.style.setProperty('--c1', a.c + '88');
@@ -3284,11 +3340,15 @@
         card.href = `https://github.com/Pangpond543/${a.repo}/releases/latest`;
         card.target = '_blank';
         card.rel = 'noopener';
+      } else if (a.page) {
+        card.href = `https://pangpond543.github.io/prism/${a.page}.html`;
+        card.target = '_blank';
+        card.rel = 'noopener';
       }
       const logos = a.logos.map(k => `<img src="image/prism/${k}.svg" alt="" width="46" height="46">`).join('');
       const status = a.repo ?
         `<span class="pz-dot"></span><span>ดาวน์โหลดได้ · <b data-repo="${a.repo}">${a.ver}</b></span><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>` :
-        `<span class="pz-dot wip"></span><span>กำลังพัฒนา · เร็ว ๆ นี้</span>`;
+        `<span class="pz-dot wip"></span><span>${a.page ? 'ดูคู่มือได้แล้ว · ดาวน์โหลดเร็ว ๆ นี้' : 'กำลังพัฒนา · เร็ว ๆ นี้'}</span>`;
       card.innerHTML = `<div class="pz-top"><div class="pz-logos">${logos}</div><div class="pz-name">${esc(a.name)} <i>by 543</i></div></div>
         <p class="pz-tag">${esc(a.tag)}</p>
         <div class="pz-chips">${a.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
