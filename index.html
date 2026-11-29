@@ -1438,22 +1438,88 @@
       }
     }
 
-    .pz-foot {
+    /* link to the Prism website: the panel's primary action */
+    .pz-web {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--pz-ink2);
+      gap: 22px;
+      /* sits in the grid's last column, bottom right, after every card */
+      order: 1;
+      grid-column: -2 / -1;
+      justify-self: end;
+      align-self: end;
+      max-width: 100%;
+      padding: 10px 10px 10px 28px;
+      border-radius: 999px;
       text-decoration: none;
-      transition: color .3s, gap .4s var(--spring)
+      color: #fff;
+      background: linear-gradient(#1b2140, #1b2140) padding-box, linear-gradient(110deg, #7c8cff, #ff9ec7 50%, #7fe3d0) border-box;
+      border: 1.5px solid transparent;
+      box-shadow: 0 18px 38px -18px rgba(27, 33, 64, .65);
+      transition: transform .45s var(--spring), box-shadow .35s var(--ease)
     }
 
-    a.pz-foot:hover {
+    .pz-web:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 46px -18px rgba(124, 140, 255, .85)
+    }
+
+    .pz-web-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35
+    }
+
+    .pz-web-text b {
+      font-size: 16px;
+      font-weight: 650
+    }
+
+    .pz-web-text small {
+      margin: 0;
+      color: inherit;
+      font-size: 12.5px;
+      opacity: .68
+    }
+
+    .pz-web-go {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 18px;
+      color: #1b2140;
+      background: #fff;
+      transition: transform .45s var(--spring)
+    }
+
+    .pz-web:hover .pz-web-go {
+      transform: rotate(45deg)
+    }
+
+    body.dark-mode .pz-web {
+      color: #151a33;
+      background: linear-gradient(#f4f6ff, #f4f6ff) padding-box, linear-gradient(110deg, #7c8cff, #ff9ec7 50%, #7fe3d0) border-box
+    }
+
+    body.dark-mode .pz-web-go {
+      color: #fff;
+      background: #1b2140
+    }
+
+    .pz-pick {
+      align-self: flex-start;
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
       color: var(--pz-ink);
-      gap: 14px
+      background: var(--pz-chip);
+      box-shadow: inset 0 0 0 1px var(--c1)
     }
 
     .prism-zone.in .pz-card {
@@ -1542,6 +1608,10 @@
 
       .pz-grid {
         grid-template-columns: 1fr
+      }
+
+      .pz-web {
+        justify-self: center
       }
 
       .pz-card {
@@ -2379,8 +2449,9 @@
           </div>
           <a class="pz-cta" href="https://github.com/Pangpond543?tab=repositories&q=prism" target="_blank" rel="noopener">GitHub <span aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
         </div>
-        <div class="pz-grid" id="pz-grid"></div>
-        <a class="pz-foot" href="https://pangpond543.github.io/prism/" target="_blank" rel="noopener"><span class="pz-dot"></span>เปิดเว็บ Prism — คู่มือแบบชี้ตรงไหนก็รู้ว่าทำอะไร <svg class="ar" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <div class="pz-grid" id="pz-grid">
+          <a class="pz-web" href="https://pangpond543.github.io/prism/" target="_blank" rel="noopener"><span class="pz-web-text"><b>เปิดเว็บ Prism</b><small>คู่มือแบบชี้ตรงไหนก็รู้ว่าทำอะไร</small></span><span class="pz-web-go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        </div>
       </div>
 
       <h3 class="rv">TikTok Content</h3>
@@ -3202,6 +3273,44 @@
     /* Prism Suite cards. repo = GitHub repo with a release (shows the live version + download link);
        no repo = still in development. c = the app's logo colour (from Program_Size/tools/brand/logos.js). */
     const PRISM_APPS = [{
+        name: "Prism LLearn",
+        logos: ["llearn"],
+        c: "#E9A515",
+        repo: "prism-llearn",
+        pick: true,
+        page: "llearn",
+        ver: "v1.2.0",
+        tag: "เรียนอังกฤษ / จีน จากคลิปและเว็บที่ชอบ พร้อมคำแปลไทยทุกบรรทัด",
+        stack: ["Tauri 2", "Rust", "llama.cpp", "whisper.cpp", "yt-dlp"],
+        best: "AI ทำซับ + แปลในเครื่อง · คลิกคำดูความหมาย · บัตรคำทบทวนแบบ FSRS",
+        focus: "ฟรีทั้งหมด ไม่มีค่าบริการรายเดือน"
+      },
+      {
+        name: "Prism Cam",
+        logos: ["cam"],
+        c: "#1FB5A6",
+        repo: "prism-cam",
+        pick: true,
+        page: "cam",
+        ver: "v1.3.0",
+        tag: "สตูดิโอกล้องแก้ว ส่งภาพออกไปเป็นกล้องเสมือน",
+        stack: ["Tauri 2", "Rust", "JavaScript"],
+        best: "จัดกล้อง จอ รูป ข้อความบนผืนเดียว · AI ลบพื้นหลัง · สั่งด้วยท่ามือ · ระบบ Tracking มือ กับ หน้า",
+        focus: "ใช้ได้ทันทีใน Discord, Zoom, OBS ในชื่อกล้อง Prism Cam"
+      },
+      {
+        name: "Prism Cam (Android)",
+        logos: ["cam"],
+        c: "#1FB5A6",
+        repo: "prism-cam-android",
+        page: "cam",
+        ver: "v2.0.1",
+        tag: "Prism Cam บนมือถือและแท็บเล็ต — สตูดิโอกล้องเต็มรูปแบบ",
+        stack: ["Kotlin", "Compose", "CameraX", "OpenGL", "MediaPipe"],
+        best: "เลเยอร์ · ติดหน้า/ติดมือ · ระบายหน้า · VTuber · ท่ามือสั่งถ่าย",
+        focus: "ลูกเล่นแบบในคอม แต่พกไปได้ทุกที่"
+      },
+      {
         name: "Prism Hub",
         logos: ["hub"],
         c: "#6B7BA6",
@@ -3226,34 +3335,12 @@
         focus: "สแกนเร็วด้วย Rust และปลอดภัย ลบแล้วไปถังขยะเสมอ"
       },
       {
-        name: "Prism Cam",
-        logos: ["cam"],
-        c: "#1FB5A6",
-        repo: "prism-cam",
-        page: "cam",
-        ver: "v1.3.0",
-        tag: "สตูดิโอกล้องแก้ว ส่งภาพออกไปเป็นกล้องเสมือน",
-        stack: ["Tauri 2", "Rust", "JavaScript"],
-        best: "จัดกล้อง จอ รูป ข้อความบนผืนเดียว · AI ลบพื้นหลัง · สั่งด้วยท่ามือ · ระบบ Tracking มือ กับ หน้า",
-        focus: "ใช้ได้ทันทีใน Discord, Zoom, OBS ในชื่อกล้อง Prism Cam"
-      },
-      {
-        name: "Prism Cam (Android)",
-        logos: ["cam"],
-        c: "#1FB5A6",
-        repo: "prism-cam-android",
-        page: "cam",
-        ver: "v2.0.0",
-        tag: "Prism Cam บนมือถือและแท็บเล็ต — สตูดิโอกล้องเต็มรูปแบบ",
-        stack: ["Kotlin", "Compose", "CameraX", "OpenGL", "MediaPipe"],
-        best: "เลเยอร์ · ติดหน้า/ติดมือ · ระบายหน้า · VTuber · ท่ามือสั่งถ่าย",
-        focus: "ลูกเล่นแบบในคอม แต่พกไปได้ทุกที่"
-      },
-      {
         name: "Prism Player · Studio",
         logos: ["player", "studio"],
         c: "#8559FF",
+        repo: "prism-media",
         page: "media",
+        ver: "v1.1.0",
         tag: "เล่นวิดีโอ + ตัดต่อ / ทำ GIF ในชุดเดียว",
         stack: ["Rust", "egui", "libmpv", "FFmpeg", "ONNX"],
         best: "เล่นได้แทบทุกไฟล์ · ตัดต่อแล้ว export · AI ลบพื้นหลังวิดีโอ",
@@ -3304,18 +3391,6 @@
         stack: ["Tauri 2", "Pyodide", "CodeMirror"],
         best: "ค่าลอยจากตัวแปรไปตัวแปร · ตรวจคำตอบด้วยเทสต์ซ่อน · โจทย์แนวข้อสอบ",
         focus: "ช่วยเพื่อนที่กลัวสอบปฏิบัติ Python ให้เข้าใจจริง"
-      },
-      {
-        name: "Prism LLearn",
-        logos: ["llearn"],
-        c: "#E9A515",
-        repo: "prism-llearn",
-        page: "llearn",
-        ver: "v1.1.0",
-        tag: "เรียนอังกฤษ / จีน จากคลิปและเว็บที่ชอบ พร้อมคำแปลไทยทุกบรรทัด",
-        stack: ["Tauri 2", "Rust", "llama.cpp", "whisper.cpp", "yt-dlp"],
-        best: "AI ทำซับ + แปลในเครื่อง · คลิกคำดูความหมาย · บัตรคำทบทวนแบบ FSRS",
-        focus: "ฟรีทั้งหมด ไม่มีค่าบริการรายเดือน"
       }
     ];
 
@@ -3349,7 +3424,7 @@
       const status = a.repo ?
         `<span class="pz-dot"></span><span>ดาวน์โหลดได้ · <b data-repo="${a.repo}">${a.ver}</b></span><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>` :
         `<span class="pz-dot wip"></span><span>${a.page ? 'ดูคู่มือได้แล้ว · ดาวน์โหลดเร็ว ๆ นี้' : 'กำลังพัฒนา · เร็ว ๆ นี้'}</span>`;
-      card.innerHTML = `<div class="pz-top"><div class="pz-logos">${logos}</div><div class="pz-name">${esc(a.name)} <i>by 543</i></div></div>
+      card.innerHTML = `<div class="pz-top"><div class="pz-logos">${logos}</div><div class="pz-name">${esc(a.name)} <i>by 543</i></div>${a.pick ? '<span class="pz-pick">แนะนำ</span>' : ''}</div>
         <p class="pz-tag">${esc(a.tag)}</p>
         <div class="pz-chips">${a.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
         <dl class="pz-rows"><dt>จุดเด่น</dt><dd>${esc(a.best)}</dd><dt>มุ่งเน้น</dt><dd>${esc(a.focus)}</dd></dl>
@@ -3364,16 +3439,34 @@
       card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
       card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
     });
-    // live version numbers from GitHub (falls back to the numbers above)
+    // live version numbers from GitHub (falls back to the numbers above). GitHub allows only 60 unsigned
+    // requests an hour per visitor, so each answer is kept for 30 minutes and reused if a later request fails.
     let pzFetched = false;
     const fetchVersions = () => {
       if (pzFetched) return;
       pzFetched = true;
       document.querySelectorAll('[data-repo]').forEach(el => {
+        const key = 'pz.ver.' + el.dataset.repo;
+        let saved = null;
+        try {
+          saved = JSON.parse(localStorage.getItem(key));
+        } catch (e) {}
+        // a saved number older than the one written in this page is ignored
+        if (saved && saved.tag.localeCompare(el.textContent, undefined, {
+            numeric: true
+          }) >= 0) el.textContent = saved.tag;
+        if (saved && Date.now() - saved.at < 30 * 60e3) return;
         fetch(`https://api.github.com/repos/Pangpond543/${el.dataset.repo}/releases/latest`)
           .then(r => r.ok ? r.json() : null)
           .then(j => {
-            if (j && j.tag_name) el.textContent = j.tag_name;
+            if (!j || !j.tag_name) return;
+            el.textContent = j.tag_name;
+            try {
+              localStorage.setItem(key, JSON.stringify({
+                tag: j.tag_name,
+                at: Date.now()
+              }));
+            } catch (e) {}
           })
           .catch(() => {});
       });
