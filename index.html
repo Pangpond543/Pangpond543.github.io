@@ -2195,7 +2195,9 @@
     /* ---- Inspiration: minimal, words light up with scroll ---- */
     #insp {
       align-items: flex-start;
-      text-align: left
+      text-align: left;
+      /* the browser must not move the scroll position to follow anything animating in here */
+      overflow-anchor: none
     }
 
     #insp blockquote {
@@ -2229,12 +2231,17 @@
       white-space: nowrap
     }
 
+    /* Lighting a word must never change the layout: the scroll progress is measured from the quote's height,
+       so a size change on .on makes the word blink in a loop and holds the page still. Keep sizes on .acc. */
+    .iw.acc {
+      padding-bottom: .06em
+    }
+
     .iw.acc.on {
       background: linear-gradient(120deg, #3d8bff, #ff5fa8);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
-      padding-bottom: .06em
+      color: transparent
     }
 
     body.dark-mode .iw.acc.on {
